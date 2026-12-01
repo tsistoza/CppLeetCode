@@ -86,6 +86,7 @@ Decided to add different variants of ways to solve problems, since there are goi
 | 1281 | [Link](https://github.com/tsistoza/CppLeetCode/blob/main/SubSumInteger.cpp) |
 | 1320 | [Link](https://github.com/tsistoza/CppLeetCode/blob/main/MinDistWord.cpp) |
 | 1352 | [Link](https://github.com/tsistoza/CppLeetCode/blob/main/ProductOfLastKNumbers.cpp) |
+| 1357 | [Link](https://github.com/tsistoza/CppLeetCode/blob/main/ApplyDiscounts.cpp) |
 | 1358 | [Link](https://github.com/tsistoza/CppLeetCode/blob/main/ThreeCharSubstrings.cpp) |
 | 1382 | [Link](https://github.com/tsistoza/CppLeetCode/blob/maing/BalanceBST.cpp) |
 | 1391 | [Link](https://github.com/tsistoza/CppLeetCode/blob/main/GridHasValidPath.cpp) |
