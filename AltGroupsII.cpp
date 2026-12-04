@@ -19,24 +19,21 @@ namespace Solution {
     };
 
     int Program::numberOfAlternatingGroups(vector<int>& colors, int k) {
-        int count = 0;
-        for (int i=0; i<colors.size()-1; i++) {
-            int tiles = 1;
-            for (int j=i; tiles<k; tiles++) {
-                if (j==colors.size()) j=0;
-                int left, right;
+        int n = colors.size();
+        int count = 0, lastAlternatingTile = 0;
+
+        for (int start=0, end=start+1; start<colors.size();) {
+            for (; end<start+k; end++) if (colors[(end-1)%n] == colors[end%n]) break;
             
-                if (j==0) left = colors.size()-1;
-                else left = j-1;
-                if (j==colors.size()-1) right = 0;
-                else right = j+1;
-
-                if ((tiles != 1 && tiles != k) && (colors[left] == colors[j] || colors[right] == colors[j])) break;
-                j++;
-            }
-
-            if (tiles == k)
+            if (end - start == k) {
+                cout << "start = " << start << ", end = " << end << endl;
                 count++;
+                start++;
+            }
+            else {
+                start = end;
+                end++;
+            }
         }
         return count;
     }
