@@ -25,42 +25,43 @@ int rightChild(int index) { return 2*index + 2; }
 int parent(int index) { return (index-1)/2; }
 
 namespace Solution {
-    class Compare {
-        public:
-            bool operator()(TreeNode* a, TreeNode* b) const { return a->val < b->val; }
-    };
-
     class Program {
         private:
             void setChildren(TreeNode* parent, vector<int>& ref, int index);
             void dfs(vector<TreeNode*>& list, TreeNode* ptr);
             TreeNode* split(int start, int end, vector<TreeNode*>& list);
+            void freeTree();
+
         public:
             TreeNode* root;
 
             TreeNode* balanceBST(TreeNode* root);
             void prettyPrintTree();
             void initRoot(vector<int>& ref);
-            void freeTree();
+            ~Program();
     };
+
+    Program::~Program() {
+        freeTree();
+    }
 
     TreeNode* Program::balanceBST(TreeNode* root) {
         vector<TreeNode*> list;
         dfs(list, root);
 
-        Compare cmp;
-        sort(list.begin(), list.end(), cmp);
+        for (int i=0; i<list.size(); i++)
+            cout << list[i]->val << " ";
+        cout << endl;
 
         this->root = split(0, list.size()-1, list);
         return this->root;
     }
 
     void Program::dfs(vector<TreeNode*>& list, TreeNode* ptr) {
-        if (ptr != NULL)
-            list.push_back(ptr);
-        
         if (ptr->left != NULL)
             dfs(list, ptr->left);
+        if (ptr != NULL)
+            list.push_back(ptr);
         if (ptr->right != NULL)
             dfs(list, ptr->right);
         return;
@@ -81,6 +82,8 @@ namespace Solution {
         root->right = split(mid+1, end, list);
         return root;
     }
+
+    /* ------------------------------- BUILD FUNCTIONS ------------------------------------ */
 
     void Program::initRoot(vector<int>& ref) {
         this->root = new TreeNode(ref[0]);
@@ -146,17 +149,15 @@ namespace Solution {
 int main() {
     using namespace Solution;
     Program obj;
-
     obj.initRoot(ref);
     obj.prettyPrintTree();
     obj.balanceBST(obj.root);
     obj.prettyPrintTree();
-    obj.freeTree();
 
-    obj.initRoot(ref2);
-    obj.prettyPrintTree();
-    obj.balanceBST(obj.root);
-    obj.prettyPrintTree();
-    obj.freeTree();
+    Program obj2;
+    obj2.initRoot(ref2);
+    obj2.prettyPrintTree();
+    obj2.balanceBST(obj2.root);
+    obj2.prettyPrintTree();
     return 0;
 }
