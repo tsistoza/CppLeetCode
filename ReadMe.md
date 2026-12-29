@@ -230,3 +230,4 @@ Decided to add different variants of ways to solve problems, since there are goi
 | 3754 | [Link](https://github.com/tsistoza/CppLeetCode/blob/main/ConcatenateNonZeroDigitsI.cpp) |
 | 3870 | [Link](https://github.com/tsistoza/CppLeetCode/blob/main/CountCommasInRange.cpp) |
 | 3963 | [Link](https://github.com/tsistoza/CppLeetCode/blob/main/CreateGridWithOnePath.cpp) |
+| 3964 | [Link](https://github.com/tsistoza/CppLeetCode/blob/main/IlluminateRoad.cpp) |
